@@ -1,6 +1,5 @@
 nano history.yml
 
----
 - name: Configure bash history with date and time
   hosts: managed_nodes
   become: yes
