@@ -1,5 +1,6 @@
 nano history.yml
 
+---
 - name: Configure bash history with date and time
   hosts: managed_nodes
   become: yes
@@ -12,6 +13,13 @@ nano history.yml
         group: root
         mode: '0755'
         content: |
-          export HISTTIMEFORMAT="%F %T "
-          export PROMPT_COMMAND='history -a'
+          #!/bin/bash
+          #
+          # Enable date and time in bash history
+          #
 
+          HISTTIMEFORMAT="%y %m %d %T "
+          HISTSIZE=100000
+          HISTFILESIZE=100000
+
+          export HISTTIMEFORMAT HISTSIZE HISTFILESIZE
